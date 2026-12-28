@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCA — Open Computer Agent</title>
+  <meta name="description" content="NVIDIA-Labs Open Computer Agent (NOCA): an experimental toolkit for running AI agents securely across isolated desktop VMs, browsers, and terminals from one terminal." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>NOCA</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#focus">Research Focus</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#components">Components</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/jeenicreations/NOCA" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <img class="hero-logo" src="/assets/noca-dark.svg" alt="NVIDIA-Labs Open Computer Agent (NOCA)" />
+        <div class="badge-row">
+          <span class="badge">Apache 2.0</span>
+          <span class="badge">Go CLI + Python Agent</span>
+          <span class="badge">OpenShell Sandbox</span>
+        </div>
+        <h1>Run AI agents across multiple desktops from one terminal.</h1>
+        <p class="lead">
+          NOCA is an experimental toolkit for studying secure computer use by AI agents across desktop applications,
+          browsers, and terminals. Run tasks on isolated target machines, vary planning and execution models,
+          and inspect tool approvals, recorded actions, and outcomes.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#quickstart">Get Started</a>
+          <a class="btn btn-secondary" href="https://github.com/jeenicreations/NOCA" target="_blank" rel="noopener noreferrer">View Repository</a>
+          <a class="btn btn-secondary" href="https://arxiv.org/abs/2612.29645" target="_blank" rel="noopener noreferrer">Read Paper</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="container">
+        <h2 class="section-title">Research Focus</h2>
+        <p class="section-subtitle">
+          Built to support experimentation and evaluation with strong separation between the operator, the agent sandbox, and the target desktop VM.
+        </p>
+        <div class="grid-4">
+          <article class="card">
+            <h3>Security Controls</h3>
+            <p>Study how sandbox policies, credential separation, and tool approvals constrain agent access and actions.</p>
+          </article>
+          <article class="card">
+            <h3>Planning &amp; Execution</h3>
+            <p>Investigate how agents turn natural-language goals into actions across graphical apps, browsers, and shells.</p>
+          </article>
+          <article class="card">
+            <h3>Model Configurations</h3>
+            <p>Compare different models used for planning, tool execution, and result assessment.</p>
+          </article>
+          <article class="card">
+            <h3>Task Analysis</h3>
+            <p>Inspect recorded actions, intermediate state, and outcomes to analyze behavior and failure cases.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">
+          The operator drives the CLI, which creates an OpenShell sandbox running the agent and connects it to the target VM over HTTPS tool services.
+        </p>
+        <div class="diagram-frame">
+          <img src="/assets/architecture.svg" alt="NOCA architecture diagram" />
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <p>The CLI provisions a target VM (Multipass or your own machine over SSH) and starts its computer, browser, and terminal services.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <p>The CLI creates an OpenShell sandbox from the agent image and securely links it to the target VM.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <p>The agent calls the VM's HTTPS services and queries your configured model endpoint. The CLI's router keeps provider credentials out of the sandbox.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <p>Task state and execution events are saved for inspection. Review logs, respond to input requests, and control execution through the CLI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks">
+      <div class="container">
+        <h2 class="section-title">Benchmark Results</h2>
+        <p class="section-subtitle">
+          Results reported from NOCA runs in the repository README. For OSWorld, the first percentage shows full task completion and the value in parentheses includes partial credit.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Benchmark</th>
+                <th>Model</th>
+                <th class="num">Tasks</th>
+                <th>Metric</th>
+                <th class="num">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>OSWorld 1.0</td>
+                <td>Claude Opus 5.5</td>
+                <td class="num">360</td>
+                <td>Full success (partial credit)</td>
+                <td class="num result">88.1% (90.8%)</td>
+              </tr>
+              <tr>
+                <td>OSWorld 2.1</td>
+                <td>Claude Opus 5.5</td>
+                <td class="num">108</td>
+                <td>Full success (partial credit)</td>
+                <td class="num result">44.4% (83.0%)</td>
+              </tr>
+              <tr>
+                <td>WebArena-Verified</td>
+                <td>Claude Opus 5.5</td>
+                <td class="num">678 of 812</td>
+                <td>Pass rate</td>
+                <td class="num result">76.4%</td>
+              </tr>
+              <tr>
+                <td>MyPCBench</td>
+                <td>Claude Opus 4.8</td>
+                <td class="num">184</td>
+                <td>Perfect tasks</td>
+                <td class="num result">63.6%</td>
+              </tr>
+              <tr>
+                <td>MyPCBench</td>
+                <td>GPT-5.6-sol</td>
+                <td class="num">184</td>
+                <td>Perfect tasks</td>
+                <td class="num result">60.3%</td>
+              </tr>
+              <tr>
+                <td>WeaveBench</td>
+                <td>Claude Opus 4.7</td>
+                <td class="num">114</td>
+                <td>Pass rate (score ≥ 0.80)</td>
+                <td class="num result">42.1%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="components">
+      <div class="container">
+        <h2 class="section-title">Repository Components</h2>
+        <p class="section-subtitle">
+          Everything in the repository is organized into four core areas.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <span class="tag">main.go · cmd/ · internal/</span>
+            <h3>CLI (Go)</h3>
+            <p>Creates and manages VMs and agent sandboxes, routes model requests, keeps credentials isolated, and starts/monitors tasks.</p>
+          </article>
+          <article class="card">
+            <span class="tag">agent/</span>
+            <h3>Agent (Python)</h3>
+            <p>Experimental planning, tool execution, and result assessment with computer, browser, and terminal tools running inside OpenShell.</p>
+          </article>
+          <article class="card">
+            <span class="tag">controllers/</span>
+            <h3>VM Services</h3>
+            <p>HTTPS services running on the target machine that let the agent control its screen, browser, and terminal session.</p>
+          </article>
+          <article class="card">
+            <span class="tag">hosted_docs/ · docs/</span>
+            <h3>Documentation &amp; Examples</h3>
+            <p>Operator handbook (Fern MDX), CLI reference, protocol specifications, architecture notes, and repeatable demo tasks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="container">
+        <h2 class="section-title">Local Quick Start</h2>
+        <p class="section-subtitle">
+          The NOCA CLI and agent runtime run locally on your machine and target VMs (not in serverless web hosting). Clone the repository to build or inspect the docs:
+        </p>
+        <pre><code>git clone https://github.com/jeenicreations/NOCA.git
+cd NOCA
+
+# Preview the operator handbook locally (requires Node.js 22+)
+cd hosted_docs
+npm ci
+npm start</code></pre>
+        <div class="note-box">
+          <strong>Note:</strong> This site is a static overview portal deployed on Vercel from <code>public/</code> via <code>vercel.json</code>. The Go CLI (<code>main.go</code>), Python agent (<code>agent/</code>), and VM controllers (<code>controllers/</code>) remain untouched in the repository.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>NOCA — Licensed under Apache 2.0</span>
+      <div class="footer-links">
+        <a href="https://github.com/jeenicreations/NOCA" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://nvidia-noca.docs.buildwithfern.com/noca/docs/overview" target="_blank" rel="noopener noreferrer">Official Docs</a>
+        <a href="https://arxiv.org/abs/2612.29645" target="_blank" rel="noopener noreferrer">arXiv Paper</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
